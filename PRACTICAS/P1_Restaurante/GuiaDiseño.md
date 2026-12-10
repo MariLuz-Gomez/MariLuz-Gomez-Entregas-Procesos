@@ -1,6 +1,6 @@
 ### GUIA DE DISEÑO
 # 1. ¿Qué hilos hay y cuántos de cada tipo? ¿Quién los crea y quién espera a quién?
-   Vamos a tener 3 hilos, Pizzero, Bocatero y Cliente. Serían 2 + N hilos. Los crea la clase Restaurante y los clientes esperan a los cocineros.
+   Vamos a tener 3 hilos, Pizzero, Bocatero y Cliente. Serían 1 pizzero, 1 bocatero y N clientes. Los crea la clase Restaurante y los clientes esperan a los cocineros.
 
 # 2. ¿Qué variables comparten varios hilos? Para cada una: quién la lee y quién la modifica.
    Las variables pizzasDisponibles, la lee y la modifica tanto pizzero como clientes; bocadillosDisponibles, la lee y la modifica tanto bocatero como clientes; pizzasVendidas, bocadillosVendidos, dineroRecaudado las lee tanto clientes como restaurante y las modifican los clientes; restauranteAbierto la leen los cocineros y la modifica el restaurante.
@@ -67,4 +67,4 @@ FIN run()
 
 
 # 6. ¿Cómo se entera el pizzero de que el restaurante ha cerrado? ¿Cuándo y quién lo cierra?
-   El restaurante se cierra cuando todos los clientes han comprado y se han ido y por ende los cocineros dejan de cocinar. Es decir cuando el boolean abierto cambia a false el pizzero sabe que el restaurante ha cerrado.
+   El restaurante se cierra cuando todos los clientes han comprado y se han ido y por ende los cocineros dejan de cocinar. Es decir cuando el boolean "abierto" cambia a false el pizzero sabe que el restaurante ha cerrado.
